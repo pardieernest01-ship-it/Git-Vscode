@@ -48,3 +48,20 @@ Declaude by Stylometrics rewrites “assistant-voice” text into **plain Englis
 
 ## 🔎 Sources checked (29 Dec 2026)
 GitHub Blog “Highlights from Git 2.98” (21 Dec 2026) · GitLab “What's new in Git 2.98.0?” · LWN release note (161 contributors) · git-scm.com (latest = 2.98.0, 2026-12-21). DevByte's headline was accurate; details verified above before trusting them — always land on the official post.
+
+## ✅ Verified on MY laptop - 29 Dec 2026 (from my own PowerShell 7.7.1 terminal)
+| Item | Version found | Status |
+|---|---|---|
+| PowerShell | 7.7.1 (Core) | PASS - matches plan |
+| Windows | 11 Pro (build 26300) | PASS |
+| Git | 2.55.0.windows.5 | WARN - update to 2.98 from official git-scm.com (checklist above), then re-check `git --version` |
+| VS Code | 1.151.1 (x64) + 46 extensions | PASS - AI team detected: Copilot, Claude Code (official), Codex (official), Cline, Kilo Code; no suspicious 'free AI' extension flagged |
+| Node.js | v26.15.0 | PASS |
+| Python | 3.15.3 | PASS - repo checker can run |
+| Ollama | 0.40.26 | PASS - local-AI trials possible (CPU-slow on N95; check `ollama list` for models) |
+| Claude Code CLI | 2.1.358 | PASS |
+| Codex CLI | 0.179.0 | PASS |
+| GitHub CLI (gh) | not found | Optional - install later via `winget install --id GitHub.cli` if wanted |
+| Disk C: | ~195.6 GB free | PASS |
+| Audio devices | 3 detected | Ready for mic/voice trials when supervised |
+Still to confirm: Defender real-time status (Windows Security), extracted-workspace readiness run (tools/RUN-READINESS.bat), and the three PowerShell SelfTests (scanner, indexer, key-audit).
