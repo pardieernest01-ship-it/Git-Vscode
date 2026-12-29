@@ -8,6 +8,7 @@
 1. [`PLAIN-ENGLISH-GLOSSARY.md`](./PLAIN-ENGLISH-GLOSSARY.md) — 40+ scary words explained like a friend.
 2. [`LEARNING-PATH.md`](./LEARNING-PATH.md) — a calm step-by-step path (no rushing).
 3. Open a starter app below and play. Breaking things in a copy is learning!
+4. [`GITHUB-TIPS-AND-TRICKS.md`](./GITHUB-TIPS-AND-TRICKS.md) — reference: read any GitHub URL left→right, keyboard shortcuts, engineer workflow, URL safety. Dip in anytime.
 
 ## Starter apps (in `projects/`)
 
