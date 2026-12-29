@@ -4,7 +4,7 @@
 > Fair. A leader verifies. Here is exactly what was checked, what passed,
 > and — just as honestly — what was **not** checked or fixed yet.
 
-*Last verified: 29 Dec 2026. Repo total: 95 files · 65 markdown guides · 7 web pages (home hub + 6 apps). Scanner addendum below.*
+*Last verified: 29 Dec 2026. Repo total: 97 files · 65 markdown guides · 7 web pages (home hub + 6 apps). Scanner addendum below.*
 
 ## ✅ Checks that PASSED
 
@@ -18,6 +18,7 @@
 | Redactor logic | Test string with fake email/phone/account/year run through masking code | ✅ Masks email/numbers, leaves ordinary years |
 | Decision Lab maths | Min/max sanity (5 criteria × 1–5) | ✅ Range 5–25 as designed |
 | Secret hygiene scan | Search for accidental keys/phones in new files | ✅ None found (examples use fake placeholders) |
+| System Readiness Test (Test-SystemReadiness.ps1) | Static PS checks (ASCII/balance); live run pending your PowerShell 7 paste-test |
 | VS Code AI-tools & API-key audit script | Python mirror tests (9/9: masking, URL token-stripping, settings flatten, classification) + static PS checks; live run pending your `-SelfTest` |
 | Security audit fixes (LICENSE, gitignore, [HOME] path protection, snippets-off default, safe DOM, ClearMind wipe, CI + checker) | `python3 tools/check-repo.py` local run | ✅ ALL CHECKS PASSED (links/ids/secrets/size) + 6/6 JS syntax |
 | ChatGPT Export Indexer + ClearMind Export Watch | Python mirror tests vs your real .data.json formats (4 uploads) + synthetic official conversations.json ZIP; ClearMind JS syntax + ID check | ⚠️ Logic ✅ · live PowerShell run pending your `-SelfTest` on Windows |
