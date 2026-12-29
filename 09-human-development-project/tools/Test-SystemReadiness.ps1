@@ -27,9 +27,9 @@ function Line { param([string]$Tag, [string]$Text, [string]$Color)
   elseif ($Tag -eq 'FAIL') { $global:FailN++; Write-Host "  [FAIL] $Text" -ForegroundColor Red }
   else { Write-Host "  [INFO] $Text" -ForegroundColor Cyan }
 }
-function CmdVer { param([string]$Cmd, [string[]]$Args)
+function CmdVer { param([string]$Cmd, [string[]]$CmdArgs)
   try { $c = Get-Command $Cmd -ErrorAction Stop
-    $o = & $c.Source @Args 2>$null | Select-Object -First 1
+    $o = & $c.Source @CmdArgs 2>$null | Select-Object -First 1
     if ($o) { return "$o".Trim() } } catch { }
   return $null
 }
@@ -50,7 +50,7 @@ try {
 try {
   $ramGB = [math]::Round((Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory / 1GB, 1)
   Line 'INFO' "RAM total: $ramGB GB"
-  if ($ramGB -ge 16) { Line 'PASS' 'RAM: 16GB-class - comfortable for VS Code + browser + small local models, one heavy app at a time' }
+  if ($ramGB -ge 15) { Line 'PASS' 'RAM: 16GB-class (15.x reported = normal usable) - comfortable for VS Code + browser + small local models, one heavy app at a time' }
   elseif ($ramGB -ge 8) { Line 'WARN' 'RAM: 8GB-class - close heavy apps before local AI / Pilot-type tools' }
   else { Line 'FAIL' 'RAM: too small for our stack - upgrade or use cloud-free tiers only' }
 } catch { Line 'WARN' 'RAM info unreadable' }
