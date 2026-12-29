@@ -47,6 +47,21 @@ A leader, to me, is not a boss. A leader is someone who:
 - Rest, pray/reflect, talk to people, and ask for help early.
 - Measure progress by "did I grow a little?" — not "am I perfect?"
 
+## Preparing myself first — and the Human Development Project
+
+I admire Ghanaian leaders who dreamed big for education, unity and dignity —
+in the spirit of **Dr Kwame Nkrumah** and **Jerry John Rawlings**. My scale of
+dream is also big: a **Human Development Project** (see
+`09-human-development-project/`) — bigger than the School of Life — for persons
+with disabilities, families carrying unspoken emotional pain, and young people
+needing careers. But my order is firm:
+
+> **I must help myself before I help others. Prepare first, serve small, build together, lead by service.**
+
+Daily tools (ClearMind Companion: focus, decisions, heart check, vision) and
+AI-safety habits (`08-ai-safety-and-privacy/`) are part of that preparation —
+character and competence before scale.
+
 ## My promise to myself
 
 I will not give up on the hard parts just because they are hard.

@@ -94,3 +94,29 @@
 - Function: ______________________________________
 - API: __________________________________________
 - Git: __________________________________________
+
+---
+
+## 🛡️ Internet safety words (new — see folder `08-ai-safety-and-privacy/`)
+
+| Word | Plain English | Everyday picture |
+| --- | --- | --- |
+| **Privacy** | Your right to control who sees your personal information | Curtains on your window — you choose when to open them |
+| **Personal data** | Information that can identify you (name, phone, location, photos, habits) | Pieces of a jigsaw that together make your picture |
+| **Password** | A secret word/code proving an account is yours | Your house key |
+| **Passkey** | A newer, safer way to log in without a typed password (phone/fingerprint) | A smart lock that recognises *you* |
+| **Two-step verification (2FA)** | Password + a second proof (code/app/fingerprint) | Key **plus** fingerprint — two locks |
+| **Password manager** | A safe app that remembers strong unique passwords for you | A guarded key cabinet only you can open |
+| **Phishing** | Fake messages/pages tricking you into giving passwords/cards | A fake “school office” asking for your key |
+| **API key** | A secret code letting your app use a service (and bill you!) | A spare house key you lend an app — guard it! |
+| **Secret (.env)** | Private settings stored in a file that must never be uploaded | Recipes locked in a drawer, never photocopied |
+| **Redact** | Black out/remove private details before sharing | Crossing out names on a photocopy |
+| **Consent** | Clear, free “yes” from a person before using their story/photo/data | Asking permission before entering someone’s room |
+| **Pull Request (PR)** | A polite request: “Please merge my branch changes into main — check first” | Handing editor your draft pages to review |
+| **Merge** | Adding reviewed changes into the official version | Editor pastes approved pages into the book |
+| **Permission** | Being allowed (by settings or by a person) to do something | Having the key *and* the owner’s blessing |
+
+**My own safety examples:**
+- Redact: ______________________________________
+- API key danger: ______________________________________
+- PR in my words: ______________________________________

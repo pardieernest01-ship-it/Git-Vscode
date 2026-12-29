@@ -36,6 +36,7 @@ not homework. Open the one drawer you need today.
 - **Day 5:** Write one lesson outline for a beginner topic.
 - **Day 6:** Write a leadership journal entry.
 - **Day 7:** Rest. Or revisit your favourite. Both are progress.
+- **Safety first (any day, 30 min):** Privacy Checkup → turn training OFF in your main AI apps → 2-step on email/GitHub/Google.
 
 ## Remember
 

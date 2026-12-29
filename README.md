@@ -43,6 +43,8 @@ If you feel overwhelmed, **read only this box**:
 | **Novel Writing Companion** | Characters, chapters, word-count goal & story prompts | [`02-software-development/projects/novel-writing-companion/`](./02-software-development/projects/novel-writing-companion/) |
 | **Ghana Help Finder** | Searchable directory prototype of community help resources | [`02-software-development/projects/ghana-help-finder/`](./02-software-development/projects/ghana-help-finder/) |
 | **Code Words Quiz** | Learn technical words in plain English, one question at a time | [`02-software-development/projects/code-words-quiz/`](./02-software-development/projects/code-words-quiz/) |
+| **ClearMind Companion** | Daily focus, Decision Lab, Heart Check & Vision Anchor (Human Development Project) | [`09-human-development-project/clear-mind-companion/`](./09-human-development-project/clear-mind-companion/) |
+| **Privacy Checkup** | AI-safety checklists + before-you-share helper + local redactor | [`08-ai-safety-and-privacy/privacy-checkup/`](./08-ai-safety-and-privacy/privacy-checkup/) |
 
 Each project folder has its own `README.md` written in simple language:
 what it is, how to open it, what you learn, and a gentle "next step."

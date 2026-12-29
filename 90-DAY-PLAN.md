@@ -9,6 +9,13 @@
 - [ ] Use the daily planner template every morning (10 minutes)
 - [ ] Do a 5-minute evening "brain dump" before bed
 
+### AI safety & accounts (Week 1 — do this early!)
+- [ ] Open Privacy Checkup app; complete checklists for apps you use
+- [ ] Turn OFF model training / input-use where offered (ChatGPT, Claude, Gemini… see `08-ai-safety-and-privacy/PROVIDER-SAFETY-CHECKLIST.md`)
+- [ ] Two-step verification on email, Google, GitHub; unique passwords
+- [ ] Redact-first habit: names → `[Person A]`, numbers removed, *before* pasting into AI
+- [ ] Read `GOOGLE-GEMINI-NEWS-CHECK.md` + learn the news-check method
+
 ### Software
 - [ ] Read the Plain-English Glossary (a little each day)
 - [ ] Finish the Code Words Quiz 3 times

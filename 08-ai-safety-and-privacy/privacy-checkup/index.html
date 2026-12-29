@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Privacy Checkup — Stay safe with AI, step by step</title>
+<meta name="description" content="Tick-box checklists for ChatGPT, Claude, Gemini, OpenRouter and OpenCode safety, a before-you-share traffic light, and a local redactor. Nothing leaves your device." />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <p class="eyebrow">🛡️ Use AI powerfully. Share carefully.</p>
+    <h1>Privacy Checkup</h1>
+    <p class="subtitle">Your calm, step-by-step safety companion for every AI you use.</p>
+    <div class="progress-wrap">
+      <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+      <p id="progressText" class="progress-text">0 checks done — start anywhere. 🌱</p>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="card" aria-labelledby="shareHeading">
+      <h2 id="shareHeading">🚦 Before you share — traffic light</h2>
+      <p class="hint">Pick what you are about to paste/ask. We’ll tell you green, amber, or red — and a safer way.</p>
+      <div class="share-grid" id="shareGrid" role="radiogroup" aria-label="What are you about to share?"></div>
+      <div id="shareAdvice" class="advice" hidden></div>
+    </section>
+
+    <section class="card" aria-labelledby="redactHeading">
+      <h2 id="redactHeading">✂️ Redactor — mask private details locally</h2>
+      <p class="hint"><strong>Test with fake examples only.</strong> Never paste real passwords/API keys anywhere — this tool masks emails, phone-like and long numbers <em>on your device</em>; nothing is sent online.</p>
+      <label for="redactInput">Paste a *practice-style* draft here</label>
+      <textarea id="redactInput" rows="4" placeholder="e.g. Please email Ama at ama.example@mail.com or call 024 123 4567 about class on 2026-01-05. Account 123456789012."></textarea>
+      <button id="redactBtn" class="btn-primary wide" type="button">Mask emails & numbers ✂️</button>
+      <label for="redactOutput">Masked version (copy this into AI instead)</label>
+      <textarea id="redactOutput" rows="4" readonly placeholder="Your masked text will appear here…"></textarea>
+      <button id="copyBtn" class="btn-ghost" type="button">📋 Copy masked text</button>
+      <span id="copyMsg" class="saved-msg" role="status"></span>
+    </section>
+
+    <section class="card" aria-labelledby="checkHeading">
+      <h2 id="checkHeading">✅ Provider checklists — tick as you go</h2>
+      <p class="hint">Saved on this device. Menus change over time — search Settings for the italic words if a label differs. Full details: <code>../PROVIDER-SAFETY-CHECKLIST.md</code></p>
+      <div id="checklists"></div>
+    </section>
+
+    <section class="card warn" aria-labelledby="incidentHeading">
+      <h2 id="incidentHeading">🚨 Pasted a secret by mistake? Act fast</h2>
+      <ol>
+        <li><strong>API key / password:</strong> revoke & replace it now in the provider dashboard. Assume it is exposed.</li>
+        <li>Delete the chat; delete any share links; turn training/input-use OFF.</li>
+        <li>Check account “recent devices/sessions”; sign out unknown devices.</li>
+        <li>Change that password everywhere it was reused (unique passwords prevent the dominoes).</li>
+        <li>If it was someone else’s private data: tell them honestly and quickly. Leaders repair fast.</li>
+      </ol>
+    </section>
+
+    <p class="foot-note">🔒 This page sends nothing anywhere. Checklists save in your browser only. Output of the redactor is a helper, not a guarantee — always read before pasting.</p>
+  </main>
+
+  <footer><p>Verify. Redact. Protect accounts. Ask freely. 🛡️</p></footer>
+  <script src="app.js"></script>
+</body>
+</html>
