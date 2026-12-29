@@ -1,0 +1,21 @@
+# Dependencies & build output
+node_modules/
+dist/
+build/
+.next/
+out/
+
+# Secrets — never commit these
+.env
+.env.local
+*.key
+credentials.json
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vscode/settings.json.bak
+
+# Logs
+*.log
+npm-debug.log*

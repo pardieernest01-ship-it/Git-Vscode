@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ghana Help Finder — Find community help near you</title>
+<meta name="description" content="A prototype directory of community help resources in Ghana: health, education, food, jobs and support for the vulnerable. Searchable and filterable." />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <p class="eyebrow">🤝 Prototype · Made with community in mind</p>
+    <h1>Ghana Help Finder</h1>
+    <p class="subtitle">Find clinics, schools, skills & support — in plain language.</p>
+    <div class="search-wrap">
+      <label class="sr-only" for="searchInput">Search resources</label>
+      <input id="searchInput" type="search" placeholder="🔎 Search: clinic, school, sewing, elderly…" />
+    </div>
+  </header>
+
+  <main class="container">
+    <section aria-labelledby="filtersHeading">
+      <h2 id="filtersHeading" class="sr-only">Filters</h2>
+      <div class="filter-row" role="group" aria-label="Filter by type of help">
+        <button type="button" class="filter-btn active" data-category="All">All help</button>
+        <button type="button" class="filter-btn" data-category="Health">🏥 Health</button>
+        <button type="button" class="filter-btn" data-category="Education">📚 Education</button>
+        <button type="button" class="filter-btn" data-category="Food & Shelter">🍲 Food & Shelter</button>
+        <button type="button" class="filter-btn" data-category="Jobs & Skills">🛠️ Jobs & Skills</button>
+        <button type="button" class="filter-btn" data-category="Support">🤲 Support</button>
+      </div>
+      <div class="who-row" role="group" aria-label="Filter by who it helps">
+        <span class="who-label">Helps:</span>
+        <button type="button" class="who-btn active" data-who="All">Everyone</button>
+        <button type="button" class="who-btn" data-who="Children & Youth">Children & Youth</button>
+        <button type="button" class="who-btn" data-who="Elderly">Elderly</button>
+        <button type="button" class="who-btn" data-who="Women">Women</button>
+        <button type="button" class="who-btn" data-who="Traders & Farmers">Traders & Farmers</button>
+        <button type="button" class="who-btn" data-who="People with disabilities">People with disabilities</button>
+      </div>
+      <p id="resultCount" class="result-count" role="status"></p>
+    </section>
+
+    <section aria-labelledby="resultsHeading">
+      <h2 id="resultsHeading" class="sr-only">Results</h2>
+      <div id="cardsGrid" class="cards-grid"></div>
+      <div id="noResults" class="empty" hidden>
+        <p>😔 No match found for that search.</p>
+        <p>Try a shorter word, or press "Everyone / All help" to reset.</p>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="addHeading">
+      <h2 id="addHeading">➕ Know a helpful place? Add it (saved on this device)</h2>
+      <p class="hint">Community additions appear instantly below the official list. Always verify details in person before recommending.</p>
+      <form id="addForm" class="add-form">
+        <div>
+          <label for="newName">Name of place/service *</label>
+          <input id="newName" type="text" required maxlength="80" placeholder="e.g. Community reading room" />
+        </div>
+        <div>
+          <label for="newCategory">Type of help</label>
+          <select id="newCategory">
+            <option>Health</option><option>Education</option><option>Food & Shelter</option>
+            <option>Jobs & Skills</option><option>Support</option>
+          </select>
+        </div>
+        <div>
+          <label for="newArea">Area / town</label>
+          <input id="newArea" type="text" maxlength="60" placeholder="e.g. Nima, Accra" />
+        </div>
+        <div>
+          <label for="newWho">Who it helps</label>
+          <select id="newWho">
+            <option>Everyone</option><option>Children & Youth</option><option>Elderly</option>
+            <option>Women</option><option>Traders & Farmers</option><option>People with disabilities</option>
+          </select>
+        </div>
+        <div class="wide">
+          <label for="newDesc">What do they offer? (one line)</label>
+          <input id="newDesc" type="text" maxlength="160" placeholder="e.g. Free homework help, Tue–Sat afternoons" />
+        </div>
+        <button class="btn-primary wide" type="submit">Add to finder ✓</button>
+      </form>
+    </section>
+
+    <section class="card warn" aria-labelledby="warnHeading">
+      <h2 id="warnHeading">⚠️ Please read</h2>
+      <ul>
+        <li>This is a <strong>prototype for learning</strong>. Entries describe *types* of community resources — always confirm opening hours, costs and eligibility in person or via official noticeboards before travelling.</li>
+        <li>Only add places with the organisers' permission. Never post private phone numbers without consent.</li>
+        <li>In an emergency, go to the nearest hospital/police station or call Ghana emergency <strong>112</strong>.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer><p>Built to help the vulnerable first. 🇬🇭</p></footer>
+  <script src="app.js"></script>
+</body>
+</html>

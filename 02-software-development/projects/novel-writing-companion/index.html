@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Novel Writing Companion — Characters, chapters & sparks</title>
+<meta name="description" content="A warm companion for contemporary fiction writers: characters, chapter tracker, word goal and story prompts." />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <p class="eyebrow">✍️ Stories are how a people remember</p>
+    <h1>Novel Writing Companion</h1>
+    <p class="subtitle">Characters, chapters, daily words & sparks for stuck days.</p>
+  </header>
+
+  <main class="container">
+
+    <section class="card" aria-labelledby="goalHeading">
+      <h2 id="goalHeading">🎯 Today's words</h2>
+      <div class="goal-row">
+        <div>
+          <label for="goalInput">Daily goal (words)</label>
+          <input id="goalInput" type="number" min="10" step="10" value="250" />
+        </div>
+        <div>
+          <label for="todayWordsInput">Words written today</label>
+          <input id="todayWordsInput" type="number" min="0" step="10" value="0" />
+        </div>
+        <button id="saveGoalBtn" class="btn-primary" type="button">Save ✓</button>
+      </div>
+      <div class="progress-bar"><div id="wordFill" class="progress-fill"></div></div>
+      <p id="wordMsg" class="progress-text">Write your first sentence — the rest follows. 🌱</p>
+      <p class="hint">Total this novel (all-time counter): <strong id="totalWords">0</strong> words. Small daily words = a finished book.</p>
+    </section>
+
+    <section class="card amber-card" aria-labelledby="promptHeading">
+      <h2 id="promptHeading">✨ Story spark generator</h2>
+      <p class="hint">Stuck? Tap once. Take whatever catches fire — character, place, trouble, twist.</p>
+      <div id="promptBox" class="prompt-box">Press the button for a spark…</div>
+      <button id="promptBtn" class="btn-amber wide" type="button">🎲 Give me a spark</button>
+      <p class="hint small">Tip: write just 10 sentences from the spark. Messy counts.</p>
+    </section>
+
+    <section class="card" aria-labelledby="charHeading">
+      <h2 id="charHeading">🎭 My characters</h2>
+      <form id="charForm" class="char-form">
+        <div>
+          <label for="charName">Name *</label>
+          <input id="charName" type="text" placeholder="e.g. Efua Mensah" required maxlength="60" />
+        </div>
+        <div>
+          <label for="charRole">Role</label>
+          <select id="charRole">
+            <option>Main character</option><option>Family</option><option>Friend</option>
+            <option>Love interest</option><option>Mentor</option><option>Rival</option><option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="charTrait">Key trait</label>
+          <input id="charTrait" type="text" placeholder="e.g. brave but forgetful" maxlength="80" />
+        </div>
+        <div>
+          <label for="charGoal">Goal / fear</label>
+          <input id="charGoal" type="text" placeholder="e.g. wants freedom, fears disappointing Maame" maxlength="120" />
+        </div>
+        <button class="btn-primary wide" type="submit">Add character ✓</button>
+      </form>
+      <div id="charGrid" class="char-grid"></div>
+      <p id="charEmpty" class="empty">No characters yet. Every novel starts with one true person. 💛</p>
+    </section>
+
+    <section class="card" aria-labelledby="chapHeading">
+      <h2 id="chapHeading">📖 Chapter tracker</h2>
+      <form id="chapForm" class="chap-form">
+        <div>
+          <label for="chapNum">Chapter #</label>
+          <input id="chapNum" type="number" min="1" value="1" required />
+        </div>
+        <div class="grow">
+          <label for="chapTitle">Title / key event</label>
+          <input id="chapTitle" type="text" placeholder="e.g. The letter arrives" maxlength="100" required />
+        </div>
+        <div>
+          <label for="chapStatus">Status</label>
+          <select id="chapStatus">
+            <option>Outline</option><option>Drafting</option><option>Draft done</option><option>Editing</option><option>Done ✓</option>
+          </select>
+        </div>
+        <button class="btn-primary" type="submit">Add chapter</button>
+      </form>
+      <ul id="chapList" class="chap-list"></ul>
+      <p id="chapEmpty" class="empty">No chapters tracked yet. Add chapter 1 — even just the title is a beginning.</p>
+    </section>
+
+    <section class="card gentle" aria-labelledby="notesHeading">
+      <h2 id="notesHeading">📝 Today’s writing notes</h2>
+      <p class="hint">A one-line gift to tomorrow-you: where you stopped, the next sentence, a detail to use.</p>
+      <textarea id="notesInput" rows="3" placeholder="e.g. Stopped mid-argument at the stall. Next: Efua finally says the true thing…" maxlength="500"></textarea>
+      <button id="saveNotesBtn" class="btn-primary wide" type="button">Save note ✓</button>
+      <p id="notesSaved" class="saved-msg" role="status"></p>
+    </section>
+
+    <p class="foot-note">🔒 Everything saves on this device only (local storage). Also see the templates in <code>03-novel-writing/</code>.</p>
+  </main>
+
+  <footer><p>Write messy drafts. Courage first, editing later. ✍🏾</p></footer>
+  <script src="app.js"></script>
+</body>
+</html>

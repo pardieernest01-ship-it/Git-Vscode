@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Daily Focus Planner — A notebook that remembers for you</title>
+<meta name="description" content="A gentle to-do planner that saves on your device. Built for forgetful brains, with love." />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <p class="eyebrow">🌱 For forgetful brains, with love</p>
+    <h1>Daily Focus Planner</h1>
+    <p class="subtitle">Your brain is for thinking. This app is for remembering.</p>
+    <p id="todayLine" class="today-line"></p>
+    <div class="progress-wrap" aria-label="Today's progress">
+      <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+      <p id="progressText" class="progress-text">No tasks yet today.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card" aria-labelledby="focusHeading">
+      <h2 id="focusHeading">⭐ Today's one big focus</h2>
+      <p class="hint">The one thing that makes today a win. Everything else is bonus.</p>
+      <div class="row">
+        <input id="focusInput" type="text" placeholder="e.g. Finish lesson notes for Monday" maxlength="120" />
+        <button id="saveFocusBtn" class="btn-primary" type="button">Save focus</button>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="addHeading">
+      <h2 id="addHeading">➕ Add a task</h2>
+      <form id="taskForm">
+        <label for="taskInput">What needs doing?</label>
+        <input id="taskInput" type="text" placeholder="e.g. Reply to Ama about Saturday class" maxlength="140" required />
+        <div class="form-grid">
+          <div>
+            <label for="categorySelect">Category</label>
+            <select id="categorySelect">
+              <option value="Teaching">👩🏾‍🏫 Teaching</option>
+              <option value="Code">💻 Code</option>
+              <option value="Writing">✍️ Writing</option>
+              <option value="Content">🎨 Content</option>
+              <option value="Leadership">🌱 Leadership</option>
+              <option value="Personal">🏠 Personal</option>
+              <option value="Errands">🛒 Errands</option>
+            </select>
+          </div>
+          <div>
+            <label for="dateInput">Due date</label>
+            <input id="dateInput" type="date" />
+          </div>
+          <div>
+            <label for="prioritySelect">Priority</label>
+            <select id="prioritySelect">
+              <option value="Normal">Normal</option>
+              <option value="Important">⭐ Important</option>
+              <option value="Someday">Someday</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn-primary wide" type="submit">Add task ✓</button>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="listHeading">
+      <div class="list-head">
+        <h2 id="listHeading">📋 My tasks</h2>
+        <div class="filters" role="group" aria-label="Filter tasks">
+          <button type="button" class="filter-btn active" data-filter="all">All</button>
+          <button type="button" class="filter-btn" data-filter="today">Today</button>
+          <button type="button" class="filter-btn" data-filter="important">⭐ Important</button>
+          <button type="button" class="filter-btn" data-filter="done">Done</button>
+        </div>
+      </div>
+      <p id="emptyState" class="empty">Nothing here yet. Add your first task above — future-you says thank you. 💛</p>
+      <ul id="taskList" class="task-list"></ul>
+      <div class="list-foot">
+        <button id="clearDoneBtn" class="btn-ghost" type="button">Clear completed</button>
+        <button id="resetBtn" class="btn-danger-ghost" type="button">Start fresh (delete all)</button>
+      </div>
+    </section>
+
+    <section class="card gentle" aria-labelledby="eveningHeading">
+      <h2 id="eveningHeading">🌙 Evening check-in (2 minutes)</h2>
+      <p class="hint">Write tonight, wake up calm. Saved on this device.</p>
+      <label for="gratitudeInput">One thing I'm grateful for today:</label>
+      <input id="gratitudeInput" type="text" placeholder="e.g. My student finally understood loops!" maxlength="160" />
+      <label for="tomorrowInput">Tomorrow's first tiny step:</label>
+      <input id="tomorrowInput" type="text" placeholder="e.g. Open planner, do the 3 priorities" maxlength="160" />
+      <button id="saveEveningBtn" class="btn-primary wide" type="button">Save evening note ✓</button>
+      <p id="eveningSaved" class="saved-msg" role="status"></p>
+    </section>
+
+    <p class="foot-note">🔒 Your tasks are saved only on this device (browser local storage). No account, no internet needed.</p>
+  </main>
+
+  <footer><p>Made for learners, teachers & builders — one small step at a time. 🌱</p></footer>
+  <script src="app.js"></script>
+</body>
+</html>
