@@ -15,6 +15,8 @@ This folder gives that dream a safe, buildable home — starting with **you**.
 | [`HUMAN-DEVELOPMENT-PROJECT-BLUEPRINT.md`](./HUMAN-DEVELOPMENT-PROJECT-BLUEPRINT.md) | Vision, pillars, departments, ethics & first pilot |
 | [`PREPARE-MYSELF-FIRST-ROADMAP.md`](./PREPARE-MYSELF-FIRST-ROADMAP.md) | How *you* grow first: character, competence, service — inspired by great Ghanaian/African leadership |
 | [`DAILY-TOOLS-AND-DECISIONS.md`](./DAILY-TOOLS-AND-DECISIONS.md) | Day-to-day tools for memory, decisions, emotions & vision (links the app) |
+| [`SCAN-MY-MACHINE-GUIDE.md`](./SCAN-MY-MACHINE-GUIDE.md) + [`tools/`](tools/) | **PowerShell scanner** — inventory your PC projects safely, upload the report, nothing left behind |
+| [`UPLOADED-CHATGPT-EXPORTS-MAP.md`](./UPLOADED-CHATGPT-EXPORTS-MAP.md) | Themes/dates from your attached Institute Plan + Summary exports (originals not in repo) |
 | [`clear-mind-companion/`](./clear-mind-companion/) | **App:** Today focus + brain dump · Decision Lab · Heart check-in · Vision reminders |
 
 ## The order that protects everyone
