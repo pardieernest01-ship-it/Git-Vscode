@@ -9,6 +9,7 @@
 2. [`LEARNING-PATH.md`](./LEARNING-PATH.md) — a calm step-by-step path (no rushing).
 3. Open a starter app below and play. Breaking things in a copy is learning!
 4. [`GITHUB-TIPS-AND-TRICKS.md`](./GITHUB-TIPS-AND-TRICKS.md) — reference: read any GitHub URL left→right, keyboard shortcuts, engineer workflow, URL safety. Dip in anytime.
+5. [`MY-LAPTOP-N95-AND-GIT-2.98-SETUP.md`](./MY-LAPTOP-N95-AND-GIT-2.98-SETUP.md) — Git 2.98 explained for *your* laptop (N95/16GB): safe 10-min update checklist, VS Code/Desktop settings, honest local-AI limits, and the Declaude plain-English tool (use carefully).
 
 ## Starter apps (in `projects/`)
 
