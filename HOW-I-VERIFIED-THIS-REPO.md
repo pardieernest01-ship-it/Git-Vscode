@@ -4,7 +4,7 @@
 > Fair. A leader verifies. Here is exactly what was checked, what passed,
 > and — just as honestly — what was **not** checked or fixed yet.
 
-*Last verified: 29 Dec 2026. Repo total: 99 files · 65 markdown guides · 7 web pages (home hub + 6 apps). Scanner addendum below.*
+*Last verified: 29 Dec 2026. Repo total: 100 files · 66 markdown guides · 7 web pages (home hub + 6 apps). Scanner addendum below.*
 
 ## ✅ Checks that PASSED
 
