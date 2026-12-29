@@ -41,6 +41,12 @@ Open the report folder (script prints its path; usually on Desktop: `HDP-Invento
 Right-click the report folder → **Send to → Compressed (zipped) folder** → upload the `.zip` in our next message with a line like:
 > “Scanner report attached. Institute name now: ______. Pilot audience: ______. Deep mode: yes/no.”
 
+## Step 6 — ChatGPT exports? Run the Indexer too
+As each account export ZIP arrives (see `GATHER-CHATGPT-DATA-GUIDE.md`), put zips in one folder (renamed `E01_theme_date.zip`) and run:
+`powershell -ExecutionPolicy Bypass -File .\Index-ChatGptExports.ps1 -Paths "C:\path\to\ChatGPT-Exports"`
+Review `MASTER-INDEX.md` / `PROJECT-MAP.md` / `DUPLICATES.md`, zip that report, upload it. One master map across all accounts — originals stay private on your PC.
+Optional first check: `.\Index-ChatGptExports.ps1 -SelfTest` -> expect `SELF-TEST PASSED`.
+
 ## What the script protects by default
 - Skips secret-type files entirely (`.env`, keys, credential/password/token files, wallets) — *names of those are not even listed.*
 - Skips heavy/system folders (`node_modules`, `.git` internals, virtualenvs, caches…) for speed/safety.

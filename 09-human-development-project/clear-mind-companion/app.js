@@ -21,10 +21,15 @@ function load() {
   try { return JSON.parse(localStorage.getItem(STORE_KEY) || "null"); } catch (e) { return null; }
 }
 let state = load() || {
-  focus: "", energy: "", mood: "", dump: [], decisions: [],
+  focus: "", energy: "", mood: "", dump: [], decisions: [], exports: [],
   feelings: [], unspoken: "", need: "", care: "",
   heartDate: "", vision: DEFAULT_VISION
 };
+/* Older saved states may lack newer fields - fill defaults safely */
+if (!Array.isArray(state.exports)) state.exports = [];
+if (!Array.isArray(state.dump)) state.dump = [];
+if (!Array.isArray(state.decisions)) state.decisions = [];
+if (!Array.isArray(state.feelings)) state.feelings = [];
 function save() { localStorage.setItem(STORE_KEY, JSON.stringify(state)); }
 function createEl(tag, cls, text) {
   const el = document.createElement(tag);
@@ -75,6 +80,51 @@ $("dumpForm").addEventListener("submit", function (e) {
   const text = $("dumpInput").value.trim(); if (!text) return;
   state.dump.unshift({ id: Date.now(), text: text, done: false });
   $("dumpInput").value = ""; save(); renderDump();
+});
+
+/* ---------- Export Watch (ChatGPT accounts by CODE only - never emails/passwords) ---------- */
+const EXPORT_STATUSES = ["Not requested", "Requested - watch daily", "Link arrived - download TODAY", "Downloaded & renamed", "Indexed in report"];
+function renderExports() {
+  const list = $("exportList"); list.innerHTML = "";
+  $("exportEmpty").style.display = state.exports.length ? "none" : "block";
+  state.exports.forEach(function (ex) {
+    const li = createEl("li", "export-item");
+    const txtWrap = createEl("div", "txt");
+    txtWrap.appendChild(createEl("strong", null, ex.code + (ex.label ? " — " + ex.label : "")));
+    const meta = createEl("span", "export-meta",
+      "Requested: " + (ex.requested || "—") + " · Status: " + ex.status +
+      (ex.status === "Requested - watch daily" ? " · ⏰ check email/spam/SMS daily; link lives 24h after arrival" : ""));
+    txtWrap.appendChild(meta);
+    const statusSel = document.createElement("select");
+    statusSel.setAttribute("aria-label", "Export status for " + ex.code);
+    EXPORT_STATUSES.forEach(function (st) {
+      const opt = document.createElement("option");
+      opt.value = st; opt.textContent = st; if (st === ex.status) opt.selected = true;
+      statusSel.appendChild(opt);
+    });
+    statusSel.addEventListener("change", function () { ex.status = statusSel.value; save(); renderExports(); });
+    const dateInp = document.createElement("input");
+    dateInp.type = "date"; dateInp.value = ex.requested || "";
+    dateInp.setAttribute("aria-label", "Request date for " + ex.code);
+    dateInp.addEventListener("change", function () { ex.requested = dateInp.value; save(); renderExports(); });
+    const del = createEl("button", "del-btn", "🗑"); del.type = "button"; del.title = "Remove tracker";
+    del.addEventListener("click", function () {
+      state.exports = state.exports.filter(function (x) { return x.id !== ex.id; });
+      save(); renderExports();
+    });
+    li.append(txtWrap, statusSel, dateInp, del);
+    list.appendChild(li);
+  });
+}
+$("exportForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+  const code = $("exportCodeInput").value.trim().toUpperCase(); if (!code) return;
+  state.exports.unshift({
+    id: Date.now(), code: code, label: $("exportLabelInput").value.trim(),
+    status: "Not requested", requested: ""
+  });
+  $("exportCodeInput").value = ""; $("exportLabelInput").value = "";
+  save(); renderExports();
 });
 
 /* ---------- Decision Lab ---------- */
@@ -191,4 +241,4 @@ $("saveVisionBtn").addEventListener("click", function () {
 $("todayLine").textContent = new Date().toLocaleDateString(undefined, {
   weekday: "long", year: "numeric", month: "long", day: "numeric"
 });
-save(); renderDump(); renderDecisions();
+save(); renderDump(); renderExports(); renderDecisions();

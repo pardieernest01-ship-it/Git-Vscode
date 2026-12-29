@@ -8,6 +8,7 @@ Double-click `index.html`. No account, no internet needed.
 
 ## The four sections
 - ☀️ **Today** — one big focus, energy/mood check-in, brain-dump list
+- 📥 **Export Watch** — track ChatGPT exports by account *code only* (E01…): requested date, status, and the 24-hour-link warning. Never type emails/passwords here
 - 🧭 **Decision Lab** — score up to 3 options (Mission · Family/Health · Money/Time · Confidence · Reversibility), see a gentle “lean”, then record *your* decision + first step + review date. **The numbers advise; you decide.**
 - 💚 **Heart Check** — tap feelings, write the unspoken sentence, name your need, choose one tiny care action
 - 🌍 **Vision Anchor** — your editable promises (“prepare myself first…”), one tap away when life gets loud

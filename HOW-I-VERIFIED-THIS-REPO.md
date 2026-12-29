@@ -4,7 +4,7 @@
 > Fair. A leader verifies. Here is exactly what was checked, what passed,
 > and — just as honestly — what was **not** checked or fixed yet.
 
-*Last verified: 29 Dec 2026. Repo total: 81 files · 57 markdown guides · 7 web pages (home hub + 6 apps). Scanner addendum below.*
+*Last verified: 29 Dec 2026. Repo total: 84 files · 59 markdown guides · 7 web pages (home hub + 6 apps). Scanner addendum below.*
 
 ## ✅ Checks that PASSED
 
@@ -18,6 +18,7 @@
 | Redactor logic | Test string with fake email/phone/account/year run through masking code | ✅ Masks email/numbers, leaves ordinary years |
 | Decision Lab maths | Min/max sanity (5 criteria × 1–5) | ✅ Range 5–25 as designed |
 | Secret hygiene scan | Search for accidental keys/phones in new files | ✅ None found (examples use fake placeholders) |
+| ChatGPT Export Indexer + ClearMind Export Watch | Python mirror tests vs your real .data.json formats (4 uploads) + synthetic official conversations.json ZIP; ClearMind JS syntax + ID check | ⚠️ Logic ✅ · live PowerShell run pending your `-SelfTest` on Windows |
 | HDP PowerShell scanner | Static review (balanced braces/parens, ASCII-only) + Python mirror tests of masking/secret/category logic | ⚠️ Logic ✅ · **Live PowerShell run pending your first `-SelfTest`** (this sandbox has no PowerShell; binary download blocked). Script ships with `-SelfTest` — run it first, expect PASS |
 
 ## 🔎 Privacy & news claims — primary sources checked (29 Dec 2026)

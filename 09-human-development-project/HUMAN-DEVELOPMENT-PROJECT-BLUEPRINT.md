@@ -49,4 +49,9 @@ Each track = short lessons → guided practice → real project → mentor feedb
 - Disabled participants *leading* sessions, not only attending
 - Your own growth: habits kept, skills shipped, promises honoured
 
+## Research & opportunity pipelines (from your uploaded exports)
+- **Youth mental-health gaps** (14 neglected topics + Ghanaian-lens questions) and novel assets — *Heavy Choice* (Kwesi & Rose), *Healing Generation* series seeds, listen-first research methods: see `RESEARCH-AND-OPPORTUNITIES-MAPS.md`. Fiction/sensitivity caution included.
+- **Fellowship/residency radar:** LOATAD, Sprinng, Morland (verify), international residencies, platforms & search terms, application-package checklist, weekly 90-min hunt + tracker, scam guard — same doc.
+- **Cross-account knowledge:** harvest every ChatGPT account (codes E01...) with `GATHER-CHATGPT-DATA-GUIDE.md` + `tools/Index-ChatGptExports.ps1`; ClearMind Export Watch guards the 24-hour links.
+
 *This blueprint is a seed. It grows by listening — especially to the quietest voices.*

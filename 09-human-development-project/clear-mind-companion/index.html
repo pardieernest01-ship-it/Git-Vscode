@@ -53,6 +53,20 @@
       <p id="dumpEmpty" class="empty">Head feeling clear? Lovely. Capture new thoughts here as they come. 💛</p>
     </section>
 
+    <!-- EXPORT WATCH -->
+    <section class="card" aria-labelledby="exportHeading">
+      <h2 id="exportHeading">📥 ChatGPT Export Watch — never miss the 24-hour link</h2>
+      <p class="hint">Exports can take <strong>up to 7 days</strong>; the download link expires <strong>24 hours after it arrives</strong>. Track each account by <strong>code only</strong> (E01, E02…) — never type email addresses or passwords here.</p>
+      <form id="exportForm" class="row">
+        <input id="exportCodeInput" type="text" placeholder="Code e.g. E01" maxlength="12" required style="max-width:130px" />
+        <input id="exportLabelInput" type="text" placeholder="Theme e.g. HDP Institute archive" maxlength="80" />
+        <button class="btn-primary" type="submit">Track account</button>
+      </form>
+      <ul id="exportList" class="dump-list"></ul>
+      <p id="exportEmpty" class="empty">No exports tracked yet. Add your keeper account first (E01), request its export in ChatGPT Settings → Data controls → Export, then tick the date here. 💛</p>
+      <p class="hint small">Daily 30-second habit while “Requested”: search your email (inbox + spam/promotions) for the OpenAI export message — or SMS if you signed up by phone. Download the same day it arrives, signed into that same account, then rename the zip <code>E01_theme_date.zip</code>.</p>
+    </section>
+
     <!-- DECISION LAB -->
     <section class="card amber-card" aria-labelledby="decisionHeading">
       <h2 id="decisionHeading">🧭 Decision Lab</h2>

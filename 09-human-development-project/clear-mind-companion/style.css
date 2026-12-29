@@ -52,6 +52,10 @@ button{font-family:inherit;cursor:pointer}
 .chip{background:var(--cream);border:1.5px solid var(--line);border-radius:999px;padding:.4rem .85rem;font-weight:600}
 .chip.on{background:var(--teal);border-color:var(--teal);color:#fff}
 .saved-msg{color:var(--teal-dark);font-weight:600;min-height:1.2rem}
+.export-item{display:flex;gap:.6rem;align-items:flex-start;flex-wrap:wrap;background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:.65rem .8rem;margin-top:.55rem}
+.export-item .txt{flex:1 1 220px;word-break:break-word}
+.export-item select,.export-item input[type="date"]{width:auto;padding:.4rem .5rem;font-size:.92rem}
+.export-meta{font-size:.82rem;color:var(--muted);display:block;margin-top:.15rem}
 .empty{color:var(--muted);background:var(--cream);border:1px dashed var(--line);border-radius:12px;padding:.9rem;text-align:center}
 .foot-note{text-align:center;color:var(--muted);font-size:.9rem;margin:0}
 footer{text-align:center;padding:1.4rem 1rem 2rem;color:var(--muted)}

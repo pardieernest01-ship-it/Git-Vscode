@@ -17,6 +17,8 @@ This folder gives that dream a safe, buildable home — starting with **you**.
 | [`DAILY-TOOLS-AND-DECISIONS.md`](./DAILY-TOOLS-AND-DECISIONS.md) | Day-to-day tools for memory, decisions, emotions & vision (links the app) |
 | [`SCAN-MY-MACHINE-GUIDE.md`](./SCAN-MY-MACHINE-GUIDE.md) + [`tools/`](tools/) | **PowerShell scanner** — inventory your PC projects safely, upload the report, nothing left behind |
 | [`UPLOADED-CHATGPT-EXPORTS-MAP.md`](./UPLOADED-CHATGPT-EXPORTS-MAP.md) | Themes/dates from your attached Institute Plan + Summary exports (originals not in repo) |
+| [`GATHER-CHATGPT-DATA-GUIDE.md`](./GATHER-CHATGPT-DATA-GUIDE.md) | **Export harvest system** for 10+ ChatGPT accounts/emails: codes, 24h-link routine, 3-week plan |
+| [`RESEARCH-AND-OPPORTUNITIES-MAPS.md`](./RESEARCH-AND-OPPORTUNITIES-MAPS.md) | Youth mental-health gaps + novel assets (Heavy Choice, Healing Generation) & fellowship/residency radar |
 | [`clear-mind-companion/`](./clear-mind-companion/) | **App:** Today focus + brain dump · Decision Lab · Heart check-in · Vision reminders |
 
 ## The order that protects everyone
