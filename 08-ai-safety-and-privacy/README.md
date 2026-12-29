@@ -30,3 +30,5 @@
 ## One sentence to carry with you
 
 > Treat every normal AI chat as **semi-public**: helpful for thinking, but never a locked diary, bank vault, or secret safe.
+
+- 🎙️ [`OPEN-ULTRON-RESEARCH.md`](./OPEN-ULTRON-RESEARCH.md) — voice assistants that drive your PC (Open Ultron checked): what stays local, what leaves, Ghanaian-English/Twi reality, N95 trial protocol, and building your own safe companion.
