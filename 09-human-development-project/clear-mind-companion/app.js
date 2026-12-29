@@ -237,6 +237,14 @@ $("saveVisionBtn").addEventListener("click", function () {
   $("visionSaved").textContent = "Anchor saved ✓ Read it whenever the noise gets loud.";
 });
 
+/* ---------- Privacy control: wipe local data ---------- */
+$("wipeBtn").addEventListener("click", function () {
+  if (!confirm("Delete ALL ClearMind data saved in this browser (focus, dump, decisions, heart check, exports, vision)? This cannot be undone.")) return;
+  localStorage.removeItem(STORE_KEY);
+  $("wipeMsg").textContent = "Deleted ✓ Reloading a clean copy…";
+  setTimeout(function () { window.location.reload(); }, 700);
+});
+
 /* ---------- Init ---------- */
 $("todayLine").textContent = new Date().toLocaleDateString(undefined, {
   weekday: "long", year: "numeric", month: "long", day: "numeric"

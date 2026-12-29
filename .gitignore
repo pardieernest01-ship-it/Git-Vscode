@@ -4,12 +4,39 @@ dist/
 build/
 .next/
 out/
+target/
 
-# Secrets — never commit these
+# Secrets & credentials — NEVER commit (see 08-ai-safety-and-privacy/)
 .env
-.env.local
+.env.*
+!.env.example
 *.key
-credentials.json
+*.pem
+*.p12
+*.pfx
+*.ppk
+id_rsa*
+id_ed25519*
+credentials*.json
+auth.json
+service-account*.json
+.npmrc
+*secret*
+*credential*
+.kdbx
+
+# Private harvest material — exports & scanner reports stay OFF GitHub
+HDP-Inventory-*/
+HDP-ChatIndex-*/
+ChatGPT-Exports/
+*-exports/
+previews/
+conversations*.json
+*.data.json
+*.zip
+FILL-ME-FIRST.md
+ACCOUNT-REGISTRY-PRIVATE.md
+EXPORT-HARVEST-LOG-PRIVATE.md
 
 # OS / editor noise
 .DS_Store

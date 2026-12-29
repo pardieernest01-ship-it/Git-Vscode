@@ -32,6 +32,8 @@ If you feel overwhelmed, **read only this box**:
 | [`05-teaching/`](./05-teaching/) | Teaching programming to others, simply | `lesson-plan-template.md` |
 | [`06-leadership-and-self-growth/`](./06-leadership-and-self-growth/) | Becoming a better, kinder leader | `leadership-journal-template.md` |
 | [`07-ghana-impact/`](./07-ghana-impact/) | Software ideas that help Ghana & vulnerable people | `problems-we-can-solve-with-software.md` |
+| [`08-ai-safety-and-privacy/`](./08-ai-safety-and-privacy/) | Use AI safely: provider settings, redacting, secrets, **automation & delegation audit** — **read this first** | `AUTOMATION-AND-AI-DELEGATION.md` |
+| [`09-human-development-project/`](./09-human-development-project/) | My big vision: disability, families, unspoken emotions, careers — prepared step by step | `GATHER-CHATGPT-DATA-GUIDE.md` |
 
 📖 **Vision & plan:** [`MY-VISION.md`](./MY-VISION.md) · [`90-DAY-PLAN.md`](./90-DAY-PLAN.md)
 

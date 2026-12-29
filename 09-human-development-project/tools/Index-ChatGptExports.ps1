@@ -15,8 +15,9 @@
   Folders and/or .zip files containing your exports. Rename zips like E01_HDP_2026-12-29.zip
   and the indexer will use E01 as the account code.
 
-.PARAMETER NoSnippets
-  Omit first-user-prompt snippets (titles/dates/counts only).
+.PARAMETER IncludeSnippets
+  Include a short masked first-user-prompt snippet per conversation.
+  OFF by default (privacy): titles/dates/counts only unless you opt in.
 
 .PARAMETER SelfTest
   Test parsing logic on fake examples and exit (no scanning).
@@ -24,7 +25,7 @@
 .EXAMPLE
   .\Index-ChatGptExports.ps1 -Paths "C:\Users\Me\ChatGPT-Exports"
 .EXAMPLE
-  .\Index-ChatGptExports.ps1 -Paths "C:\Users\Me\Downloads\E01.zip","C:\Users\Me\Downloads\E02.zip" -NoSnippets
+  .\Index-ChatGptExports.ps1 -Paths "C:\Users\Me\Downloads\E01.zip","C:\Users\Me\Downloads\E02.zip"
 #>
 [CmdletBinding()]
 param(
@@ -32,7 +33,7 @@ param(
   [string]$OutputRoot,
   [int]$MaxJsonMB = 64,
   [int]$MaxFiles = 5000,
-  [switch]$NoSnippets,
+  [switch]$IncludeSnippets,
   [switch]$NoOpenFolder,
   [switch]$SelfTest
 )
@@ -66,6 +67,14 @@ function Convert-UnixTime {
     if ($d -le 0) { return '' }
     return [DateTimeOffset]::FromUnixTimeSeconds([long]$d).UtcDateTime.ToString('yyyy-MM-dd')
   } catch { return '' }
+}
+
+function Protect-ReportPath {
+  param([string]$PathText)
+  if ([string]::IsNullOrEmpty($PathText)) { return $PathText }
+  $t = $PathText
+  if ($env:USERPROFILE) { $t = $t -replace [regex]::Escape($env:USERPROFILE), '[HOME]' }
+  return $t
 }
 
 function Get-ShortSnippet {
@@ -157,7 +166,7 @@ function New-ConversationRecord {
     Created = $created; Updated = $updated; ConversationId = $cid
     Messages = $texts.Count; UserMessages = $userTexts.Count; AssistantMessages = $asstTexts.Count
     Themes = $themes; PrimaryTheme = (Get-PrimaryTheme ($title + ' ' + $firstUser))
-    FirstUserSnippet = $(if ($NoSnippets) { '' } else { Get-ShortSnippet $firstUser })
+    FirstUserSnippet = $(if ($IncludeSnippets) { Get-ShortSnippet $firstUser } else { '' })
   }
 }
 
@@ -193,7 +202,8 @@ if ($SelfTest) {
     ($got1[0].Title -match 'Disability'),
     ($got1[0].Messages -eq 2),
     ($got1[0].Created -eq '2025-01-01'),
-    ($got1[0].FirstUserSnippet -notmatch 'ama@example.com'),
+    ($got1[0].FirstUserSnippet -eq ''),
+    ((Get-ShortSnippet 'mail ama@example.com now') -notmatch 'ama@example.com'),
     ($got1[0].PrimaryTheme -eq 'Human Development & disability'),
     ($got2.Count -eq 1),
     ($got2[0].Messages -eq 2),
@@ -210,7 +220,7 @@ if ($SelfTest) {
 # ---------------- Resolve inputs ----------------
 Write-Host '============================================================' -ForegroundColor Cyan
 Write-Host ' ChatGPT Exports Indexer - many accounts, ONE master map' -ForegroundColor Cyan
-Write-Host ' Reads titles/dates/counts (+ short masked snippet). No uploads.' -ForegroundColor Cyan
+Write-Host ' Reads titles/dates/counts. Snippets OFF by default. No uploads.' -ForegroundColor Cyan
 Write-Host '============================================================' -ForegroundColor Cyan
 $inputs = @()
 if ($Paths -and $Paths.Count -gt 0) {
@@ -295,7 +305,7 @@ function Index-MarkdownExport {
       Title = $title; Created = $created; Updated = $updated; ConversationId = ''
       Messages = $msgCount; UserMessages = $youCount; AssistantMessages = $asstCount
       Themes = (Get-Themes ($title + ' ' + $firstUser)); PrimaryTheme = (Get-PrimaryTheme ($title + ' ' + $firstUser))
-      FirstUserSnippet = $(if ($NoSnippets) { '' } else { Get-ShortSnippet $firstUser })
+      FirstUserSnippet = $(if ($IncludeSnippets) { Get-ShortSnippet $firstUser } else { '' })
     }) | Out-Null
   } catch { $notParsed.Add("Could not read markdown export: $MdPath -- $($_.Exception.Message)") | Out-Null }
 }
@@ -347,6 +357,9 @@ foreach ($inputPath in $inputs) {
   }
 }
 
+# Protect absolute paths before writing any report (no Windows username leaks)
+foreach ($rec in $records) { $rec.SourceFile = Protect-ReportPath $rec.SourceFile }
+
 # ---------------- Reports ----------------
 $nowText = Get-Date -Format 'yyyy-MM-dd HH:mm:ss'
 if ($records.Count -gt 0) { $records | Export-Csv -LiteralPath (Join-Path $outDir 'EXPORTS.csv') -NoTypeInformation -Encoding UTF8 } else { Set-Content -LiteralPath (Join-Path $outDir 'EXPORTS.csv') -Value 'NoConversationsIndexed' -Encoding UTF8 }
@@ -355,7 +368,7 @@ $master = New-Object 'System.Collections.Generic.List[string]'
 $master.Add('# Master ChatGPT Export Index') | Out-Null
 $master.Add('') | Out-Null
 $master.Add("Generated: $nowText  ")
-$master.Add("Conversations indexed: **$($records.Count)**  Snippets: $(if ($NoSnippets) { 'OFF' } else { 'ON (short, masked first user prompt)' })") | Out-Null
+$master.Add("Conversations indexed: **$($records.Count)**  Snippets: $(if ($IncludeSnippets) { 'ON (short, masked first user prompt)' } else { 'OFF by default - privacy first (add -IncludeSnippets to opt in)' })") | Out-Null
 $master.Add('') | Out-Null
 $master.Add('> REVIEW BEFORE UPLOADING/SHARING: titles + snippets can still be personal. Remove anything private. Never share passwords/keys/account details.') | Out-Null
 $master.Add('') | Out-Null
@@ -366,8 +379,8 @@ $master.Add('## All conversations (newest first)') | Out-Null
 $sorted = @($records | Sort-Object Updated -Descending)
 foreach ($r in $sorted) {
   $master.Add("### [$($r.AccountCode)] $($r.Title)") | Out-Null
-  $master.Add("- Dates: $($r.Created) → $($r.Updated) · Messages: $($r.Messages) (you $($r.UserMessages) / assistant $($r.AssistantMessages))") | Out-Null
-  $master.Add("- Themes: $($r.Themes) · Primary: $($r.PrimaryTheme)") | Out-Null
+  $master.Add("- Dates: $($r.Created) -> $($r.Updated) - Messages: $($r.Messages) (you $($r.UserMessages) / assistant $($r.AssistantMessages))") | Out-Null
+  $master.Add("- Themes: $($r.Themes) - Primary: $($r.PrimaryTheme)") | Out-Null
   $master.Add("- Source: $($r.SourceFile) $(if ($r.Entry) { ':: ' + $r.Entry })") | Out-Null
   if ($r.FirstUserSnippet) { $master.Add("- First you said: $($r.FirstUserSnippet)") | Out-Null }
   $master.Add('') | Out-Null

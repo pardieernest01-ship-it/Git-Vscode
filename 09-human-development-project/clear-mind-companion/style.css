@@ -57,6 +57,9 @@ button{font-family:inherit;cursor:pointer}
 .export-item select,.export-item input[type="date"]{width:auto;padding:.4rem .5rem;font-size:.92rem}
 .export-meta{font-size:.82rem;color:var(--muted);display:block;margin-top:.15rem}
 .empty{color:var(--muted);background:var(--cream);border:1px dashed var(--line);border-radius:12px;padding:.9rem;text-align:center}
+.btn-danger{background:#b91c1c;color:#fff;border:none;padding:.7rem 1.2rem;border-radius:10px;font-weight:700}
+.btn-danger:hover{background:#991b1b}
+.danger-line{border:none;border-top:1.5px dashed #f3c6c6;margin:1.4rem 0 .4rem}
 .foot-note{text-align:center;color:var(--muted);font-size:.9rem;margin:0}
 footer{text-align:center;padding:1.4rem 1rem 2rem;color:var(--muted)}
 @media (max-width:600px){.row .btn-primary{width:100%}.score-row{grid-template-columns:1.3fr .6fr .6fr .6fr;font-size:.9rem}}

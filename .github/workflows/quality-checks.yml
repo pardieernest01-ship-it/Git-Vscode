@@ -1,0 +1,34 @@
+name: Quality checks
+
+# Runs on every push and pull request. Read-only: this workflow cannot write to the repo.
+# It checks JS syntax, markdown links, HTML/JS id wiring, secret patterns and large files.
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: JavaScript syntax check (all apps)
+        run: |
+          find . -name app.js -not -path "./.git/*" -print -exec node --check {} \;
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Repo links, ids, secrets and size checks
+        run: python3 tools/check-repo.py

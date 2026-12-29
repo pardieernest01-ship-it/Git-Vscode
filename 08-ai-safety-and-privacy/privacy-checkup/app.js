@@ -37,7 +37,20 @@ SHARE_CASES.forEach(function (c) {
     box.className = "advice " + c.level;
     box.innerHTML = "";
     const h = document.createElement("h3"); h.textContent = c.title;
-    const p = document.createElement("p"); p.innerHTML = c.body; // static, authored content only
+    const p = document.createElement("p");
+    // Build advice safely with DOM nodes (no innerHTML with content):
+    // tokenise the authored <br>/<strong>/<code> markup into real elements.
+    let current = p;
+    c.body.split(/(<br>|<strong>|<\/strong>|<code>|<\/code>)/g).forEach(function (tok) {
+      if (tok === "<br>") { p.appendChild(document.createElement("br")); }
+      else if (tok === "<strong>") { const s = document.createElement("strong"); p.appendChild(s); current = s; }
+      else if (tok === "<code>") { const s = document.createElement("code"); p.appendChild(s); current = s; }
+      else if (tok === "</strong>" || tok === "</code>") { current = p; }
+      else if (tok) {
+        const decoded = tok.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+        current.appendChild(document.createTextNode(decoded));
+      }
+    });
     box.append(h, p);
   });
   shareGrid.appendChild(btn);

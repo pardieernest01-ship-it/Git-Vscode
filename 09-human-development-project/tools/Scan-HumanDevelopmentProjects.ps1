@@ -87,6 +87,14 @@ function Protect-Text {
   return $t
 }
 
+function Protect-ReportPath {
+  param([string]$PathText)
+  if ([string]::IsNullOrEmpty($PathText)) { return $PathText }
+  $t = $PathText
+  if ($env:USERPROFILE) { $t = $t -replace [regex]::Escape($env:USERPROFILE), '[HOME]' }
+  return $t
+}
+
 function Get-RelevanceScore {
   param([string]$Text)
   if ([string]::IsNullOrEmpty($Text)) { return 0 }
@@ -395,7 +403,7 @@ foreach ($rootPath in $resolvedRoots) {
             try {
               $pName = ('r' + $rootIndex + '__' + (New-SafePreviewName $rel))
               $previewPath = Join-Path $previewDir $pName
-              $header = "SOURCE: $($child.FullName)`r`nMODIFIED: $($child.LastWriteTime.ToString('yyyy-MM-dd'))`r`nNOTE: Auto-masked preview - REVIEW before sharing.`r`n`r`n"
+              $header = "SOURCE (relative, root #$rootIndex): $rel`r`nMODIFIED: $($child.LastWriteTime.ToString('yyyy-MM-dd'))`r`nNOTE: Auto-masked preview - REVIEW before sharing.`r`n`r`n"
               Set-Content -LiteralPath $previewPath -Value ($header + $clean) -Encoding UTF8 -ErrorAction SilentlyContinue
             } catch { $previewPath = '' }
           }
@@ -418,6 +426,11 @@ foreach ($rootPath in $resolvedRoots) {
   }
 }
 
+# Protect absolute paths before writing any report (no Windows username leaks)
+foreach ($proj in $projects) { $proj.Path = Protect-ReportPath $proj.Path; $proj.Root = Protect-ReportPath $proj.Root }
+foreach ($f in $files) { $f.Root = Protect-ReportPath $f.Root }
+$reportRoots = @($resolvedRoots | ForEach-Object { Protect-ReportPath $_ })
+
 # ---------------- Reports ----------------
 Write-Host 'Writing reports...' -ForegroundColor Cyan
 $nowText = Get-Date -Format 'yyyy-MM-dd HH:mm:ss'
@@ -426,7 +439,7 @@ $modeText = if ($deepMode) { 'DEEP (text previews included, auto-masked)' } else
 $inventory = [ordered]@{
   Generated = $nowText
   Mode = $modeText
-  Roots = $resolvedRoots
+  Roots = $reportRoots
   FileCount = $files.Count
   ProjectCount = $projects.Count
   SkippedSecretFiles = $skippedSecretCount
@@ -442,7 +455,7 @@ if ($files.Count -gt 0) { $files | Export-Csv -LiteralPath (Join-Path $outDir 'f
 # folder tree (depth <= 4, capped)
 $treeLines = New-Object 'System.Collections.Generic.List[string]'
 foreach ($r in $resolvedRoots) {
-  $treeLines.Add("ROOT: $r") | Out-Null
+  $treeLines.Add("ROOT: $(Protect-ReportPath $r)") | Out-Null
   $rd = @($dirs | Where-Object { $_.Root -eq $r -and $_.Depth -le 4 } | Sort-Object Relative)
   foreach ($d in $rd) {
     $indent = '  ' * [int]$d.Depth
@@ -459,7 +472,7 @@ $inv.Add('# HDP Inventory Report') | Out-Null
 $inv.Add('') | Out-Null
 $inv.Add("Generated: $nowText  ")
 $inv.Add("Mode: $modeText  ")
-$inv.Add("Roots scanned: $($resolvedRoots -join '; ')") | Out-Null
+$inv.Add("Roots scanned: $($reportRoots -join '; ')") | Out-Null
 $inv.Add('') | Out-Null
 $inv.Add('> REVIEW BEFORE UPLOADING: open REVIEW-BEFORE-UPLOAD.md in this folder. Remove anything private.') | Out-Null
 $inv.Add('') | Out-Null
@@ -591,7 +604,7 @@ $review = @"
 - [ ] I will zip THIS report folder only and upload the zip (not raw project folders).
 Mode used: $modeText
 Generated: $nowText
-Roots: $($resolvedRoots -join '; ')
+Roots: $($reportRoots -join '; ')
 "@
 Set-Content -LiteralPath (Join-Path $outDir 'REVIEW-BEFORE-UPLOAD.md') -Value $review -Encoding UTF8
 
