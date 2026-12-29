@@ -61,7 +61,8 @@ GitHub Blog “Highlights from Git 2.98” (21 Dec 2026) · GitLab “What's new
 | Ollama | 0.40.26 | PASS - local-AI trials possible (CPU-slow on N95; check `ollama list` for models) |
 | Claude Code CLI | 2.1.358 | PASS |
 | Codex CLI | 0.179.0 | PASS |
-| GitHub CLI (gh) | not found | Optional - install later via `winget install --id GitHub.cli` if wanted |
+| GitHub CLI (gh) | 2.108.0 installed via winget (installer hash verified, after network retries) | PASS once a NEW terminal confirms `gh --version`; then browser sign-in `gh auth login` (never paste tokens in chat) |
 | Disk C: | ~195.6 GB free | PASS |
 | Audio devices | 3 detected | Ready for mic/voice trials when supervised |
+HQ folder caution (spotted 29 Dec 2026): the HQ folder sits under OneDrive Desktop, which **syncs to Microsoft cloud**. Fine for code/workspace (extra backup), but keep `03-Vault-PRIVATE` (exports, registries, journals) OUTSIDE OneDrive-synced folders, e.g. `C:\ED-DIBEN06-VAULT`. Script-friendly tip: plain-ASCII folder names (no spaces/dashes-of-long-type) break fewer tools - `ED-DIBEN06-COMPANY-HQ` works better than names with spaces. Also seen working: Python venv activation (Ignite Studio Navigator) and `npm install @huggingface/inference` (HF cloud client - keep any HF token in an env var only, never in code/chat).
 Still to confirm: Defender real-time status (Windows Security), extracted-workspace readiness run (tools/RUN-READINESS.bat), and the three PowerShell SelfTests (scanner, indexer, key-audit).
