@@ -32,3 +32,4 @@
 > Treat every normal AI chat as **semi-public**: helpful for thinking, but never a locked diary, bank vault, or secret safe.
 
 - 🎙️ [`OPEN-ULTRON-RESEARCH.md`](./OPEN-ULTRON-RESEARCH.md) — voice assistants that drive your PC (Open Ultron checked): what stays local, what leaves, Ghanaian-English/Twi reality, N95 trial protocol, and building your own safe companion.
+- 🧩 [`VSCODE-AI-TOOLS-AND-API-KEY-SAFETY.md`](./VSCODE-AI-TOOLS-AND-API-KEY-SAFETY.md) — Claude Code / Codex / Copilot / Cline / Kilo key-handling map + local audit script (`tools/Audit-VsCode-ApiKeys-And-Projects.ps1`) that turns findings into goals.
