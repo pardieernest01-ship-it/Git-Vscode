@@ -87,7 +87,7 @@ if ($gitVer) {
   if ($m.Success) {
     $v = [version]("$($m.Groups[1].Value).$($m.Groups[2].Value).$($m.Groups[3].Value)")
     if ($v -ge [version]'2.98.0') { Line 'PASS' "Git is at 2.98+ - latest line, nothing to do" }
-    else { Line 'WARN' "Git is older than 2.98 - update from the OFFICIAL site git-scm.com only (10-min checklist in repo 02-software-development)" }
+    else { Line 'WARN' "Git is older than upstream 2.98 - Windows builds lag upstream; run tools\Update-Git-Windows.ps1 to fetch+verify the newest WINDOWS build (2.98 port may not exist yet)" }
   }
 } else { Line 'FAIL' 'Git NOT found - VS Code Source Control + our workflow need it (official: git-scm.com)' }
 

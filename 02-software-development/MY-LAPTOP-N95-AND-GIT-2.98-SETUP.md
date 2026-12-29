@@ -54,7 +54,7 @@ GitHub Blog “Highlights from Git 2.98” (21 Dec 2026) · GitLab “What's new
 |---|---|---|
 | PowerShell | 7.7.1 (Core) | PASS - matches plan |
 | Windows | 11 Pro (build 26300) | PASS |
-| Git | 2.55.0.windows.5 | WARN - update to 2.98 from official git-scm.com (checklist above), then re-check `git --version` |
+| Git | 2.56.1.windows.2 | PASS-WAITING - this IS the latest Git for Windows build available (verified via official GitHub API 29 Dec 2026); the upstream 2.98.0 Windows port has not landed yet. Run `tools/Update-Git-Windows.ps1` any time - it fetches + hash-verifies the newest Windows build the day it appears |
 | VS Code | 1.151.1 (x64) + 46 extensions | PASS - AI team detected: Copilot, Claude Code (official), Codex (official), Cline, Kilo Code; no suspicious 'free AI' extension flagged |
 | Node.js | v26.15.0 | PASS |
 | Python | 3.15.3 | PASS - repo checker can run |
