@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Code Words Quiz — Learn tech words in plain English</title>
+<meta name="description" content="A friendly 12-question quiz that teaches scary technical words in plain English, with everyday Ghanaian pictures." />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <p class="eyebrow">🎓 No fear. Just pictures & practice.</p>
+    <h1>Code Words Quiz</h1>
+    <p class="subtitle">12 friendly questions. Every answer teaches you something.</p>
+  </header>
+
+  <main class="container">
+
+    <!-- Start screen -->
+    <section id="startScreen" class="card center">
+      <h2>👋 Akwaaba!</h2>
+      <p>Technical words are just labels on doors. Today we learn the labels —
+      with market stalls, recipes, tro-tros and filing cabinets.</p>
+      <p class="hint">⏱️ About 3–4 minutes · 🔁 Wrong answers still teach you · 🏆 Score saved on this device</p>
+      <label for="nameInput" class="name-label">Your name (optional — for your certificate!)</label>
+      <input id="nameInput" type="text" placeholder="e.g. Efua" maxlength="30" class="name-input" />
+      <button id="startBtn" class="btn-primary huge" type="button">Start quiz ▶</button>
+      <p id="bestScoreLine" class="best-score"></p>
+    </section>
+
+    <!-- Quiz screen -->
+    <section id="quizScreen" class="card" hidden>
+      <div class="quiz-head">
+        <p id="questionCounter" class="counter">Question 1 of 12</p>
+        <p id="scoreLine" class="score">Score: 0</p>
+      </div>
+      <div class="progress-bar"><div id="quizProgress" class="progress-fill"></div></div>
+
+      <h2 id="questionText" class="question">…</h2>
+      <p id="questionWord" class="question-word"></p>
+      <div id="optionsBox" class="options"></div>
+      <div id="feedbackBox" class="feedback" hidden></div>
+      <button id="nextBtn" class="btn-primary wide" type="button" hidden>Next question →</button>
+    </section>
+
+    <!-- Result screen -->
+    <section id="resultScreen" class="card center" hidden>
+      <div id="certificate" class="certificate">
+        <p class="cert-eyebrow">🏅 Certificate of Curiosity</p>
+        <h2 id="certTitle">Quiz Complete!</h2>
+        <p id="certScore" class="cert-score"></p>
+        <p id="certMsg" class="cert-msg"></p>
+      </div>
+      <div class="result-actions">
+        <button id="againBtn" class="btn-primary" type="button">🔁 Play again (shuffled)</button>
+        <a class="btn-ghost-link" href="../daily-focus-planner/">🌱 Try the Daily Focus Planner →</a>
+      </div>
+      <details class="review-box">
+        <summary>📖 Review all answers & words (great for class revision!)</summary>
+        <div id="reviewList"></div>
+      </details>
+    </section>
+
+    <p class="foot-note">Pair with the <a href="../../PLAIN-ENGLISH-GLOSSARY.md">Plain-English Glossary</a> in this repo. Teacher? Project it & let the class shout answers! 👩🏾‍🏫</p>
+  </main>
+
+  <footer><p>Confused is just the doorway to knowing. Keep walking. 🚪✨</p></footer>
+  <script src="app.js"></script>
+</body>
+</html>

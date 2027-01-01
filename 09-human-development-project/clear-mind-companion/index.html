@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ClearMind Companion — Focus · Decisions · Heart · Vision</title>
+<meta name="description" content="A gentle daily companion: today focus and brain dump, a decision lab, an emotional check-in, and your vision anchor. Saves on this device only." />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <p class="eyebrow">🧭 Prepare myself first — then serve others</p>
+    <h1>ClearMind Companion</h1>
+    <p class="subtitle">Focus your morning. Decide clearly. Name your feelings. Remember your vision.</p>
+    <p id="todayLine" class="today-line"></p>
+  </header>
+
+  <main class="container">
+
+    <!-- TODAY -->
+    <section class="card" aria-labelledby="todayHeading">
+      <h2 id="todayHeading">☀️ Today</h2>
+      <label for="focusInput">⭐ My one big focus today</label>
+      <div class="row">
+        <input id="focusInput" type="text" placeholder="e.g. Finish lesson notes + 100 novel words" maxlength="140" />
+        <button id="saveFocusBtn" class="btn-primary" type="button">Save</button>
+      </div>
+      <div class="form-grid">
+        <div>
+          <label for="energySelect">Energy right now</label>
+          <select id="energySelect">
+            <option value="">— choose —</option><option>🔋 Low — be gentle today</option>
+            <option>😐 Medium — steady pace</option><option>⚡ High — use it well</option>
+          </select>
+        </div>
+        <div>
+          <label for="moodSelect">Mood in one word</label>
+          <select id="moodSelect">
+            <option value="">— choose —</option><option>😊 Hopeful</option><option>😐 Okay</option>
+            <option>😔 Heavy</option><option>😰 Overwhelmed</option><option>🌱 Growing</option><option>🤲 Grateful</option>
+          </select>
+        </div>
+      </div>
+      <button id="saveTodayBtn" class="btn-teal wide" type="button">Save today’s check-in ✓</button>
+
+      <h3 class="subhead">🧹 Brain dump — get it out of your head</h3>
+      <p class="hint">Write everything swirling. Then tick done or delete. Head = thinking, list = remembering.</p>
+      <form id="dumpForm" class="row">
+        <input id="dumpInput" type="text" placeholder="e.g. Call about Saturday venue (no need to write the number here)" maxlength="160" required />
+        <button class="btn-primary" type="submit">Add</button>
+      </form>
+      <ul id="dumpList" class="dump-list"></ul>
+      <p id="dumpEmpty" class="empty">Head feeling clear? Lovely. Capture new thoughts here as they come. 💛</p>
+    </section>
+
+    <!-- EXPORT WATCH -->
+    <section class="card" aria-labelledby="exportHeading">
+      <h2 id="exportHeading">📥 ChatGPT Export Watch — never miss the 24-hour link</h2>
+      <p class="hint">Exports can take <strong>up to 7 days</strong>; the download link expires <strong>24 hours after it arrives</strong>. Track each account by <strong>code only</strong> (E01, E02…) — never type email addresses or passwords here.</p>
+      <form id="exportForm" class="row">
+        <input id="exportCodeInput" type="text" placeholder="Code e.g. E01" maxlength="12" required style="max-width:130px" />
+        <input id="exportLabelInput" type="text" placeholder="Theme e.g. HDP Institute archive" maxlength="80" />
+        <button class="btn-primary" type="submit">Track account</button>
+      </form>
+      <ul id="exportList" class="dump-list"></ul>
+      <p id="exportEmpty" class="empty">No exports tracked yet. Add your keeper account first (E01), request its export in ChatGPT Settings → Data controls → Export, then tick the date here. 💛</p>
+      <p class="hint small">Daily 30-second habit while “Requested”: search your email (inbox + spam/promotions) for the OpenAI export message — or SMS if you signed up by phone. Download the same day it arrives, signed into that same account, then rename the zip <code>E01_theme_date.zip</code>.</p>
+    </section>
+
+    <!-- DECISION LAB -->
+    <section class="card amber-card" aria-labelledby="decisionHeading">
+      <h2 id="decisionHeading">🧭 Decision Lab</h2>
+      <p class="hint">Score each option 1 (weak) – 5 (strong) per row. Scores are a mirror to help you think — <strong>you</strong> remain the leader who decides.</p>
+      <label for="decisionInput">The decision I’m facing</label>
+      <input id="decisionInput" type="text" placeholder="e.g. Should I accept the extra class or protect my writing time?" maxlength="180" />
+
+      <div class="score-table" role="table" aria-label="Decision scores">
+        <div class="score-row score-head" role="row"><span>Criterion</span><span>Option A</span><span>Option B</span><span>Option C</span></div>
+        <div class="score-row"><span>🌍 Mission/vision fit</span>
+          <input type="number" min="1" max="5" value="3" data-key="mission" data-opt="a" aria-label="Mission fit A" />
+          <input type="number" min="1" max="5" value="3" data-key="mission" data-opt="b" aria-label="Mission fit B" />
+          <input type="number" min="1" max="5" value="3" data-key="mission" data-opt="c" aria-label="Mission fit C" /></div>
+        <div class="score-row"><span>💚 Family & health</span>
+          <input type="number" min="1" max="5" value="3" data-key="family" data-opt="a" aria-label="Family health A" />
+          <input type="number" min="1" max="5" value="3" data-key="family" data-opt="b" aria-label="Family health B" />
+          <input type="number" min="1" max="5" value="3" data-key="family" data-opt="c" aria-label="Family health C" /></div>
+        <div class="score-row"><span>⏱️ Money & time cost (5 = affordable)</span>
+          <input type="number" min="1" max="5" value="3" data-key="cost" data-opt="a" aria-label="Cost A" />
+          <input type="number" min="1" max="5" value="3" data-key="cost" data-opt="b" aria-label="Cost B" />
+          <input type="number" min="1" max="5" value="3" data-key="cost" data-opt="c" aria-label="Cost C" /></div>
+        <div class="score-row"><span>💪 My confidence</span>
+          <input type="number" min="1" max="5" value="3" data-key="confidence" data-opt="a" aria-label="Confidence A" />
+          <input type="number" min="1" max="5" value="3" data-key="confidence" data-opt="b" aria-label="Confidence B" />
+          <input type="number" min="1" max="5" value="3" data-key="confidence" data-opt="c" aria-label="Confidence C" /></div>
+        <div class="score-row"><span>↩️ Reversibility (5 = easy to undo)</span>
+          <input type="number" min="1" max="5" value="3" data-key="reversible" data-opt="a" aria-label="Reversibility A" />
+          <input type="number" min="1" max="5" value="3" data-key="reversible" data-opt="b" aria-label="Reversibility B" />
+          <input type="number" min="1" max="5" value="3" data-key="reversible" data-opt="c" aria-label="Reversibility C" /></div>
+      </div>
+
+      <div class="form-grid">
+        <div><label for="optAInput">Option A name</label><input id="optAInput" type="text" placeholder="e.g. Accept the class" maxlength="80" /></div>
+        <div><label for="optBInput">Option B name</label><input id="optBInput" type="text" placeholder="e.g. Decline politely" maxlength="80" /></div>
+        <div><label for="optCInput">Option C (optional)</label><input id="optCInput" type="text" placeholder="e.g. Postpone decision 1 week" maxlength="80" /></div>
+      </div>
+      <button id="calcBtn" class="btn-amber wide" type="button">Show my lean 👀</button>
+      <div id="decisionResult" class="decision-result" hidden></div>
+
+      <label for="chosenInput">✅ My decision</label>
+      <input id="chosenInput" type="text" placeholder="Write it in your own words…" maxlength="180" />
+      <div class="form-grid">
+        <div><label for="nextStepInput">First tiny step (today/tomorrow)</label><input id="nextStepInput" type="text" placeholder="e.g. Draft the polite reply" maxlength="140" /></div>
+        <div><label for="reviewInput">Review date</label><input id="reviewInput" type="date" /></div>
+      </div>
+      <button id="saveDecisionBtn" class="btn-primary wide" type="button">Save decision record ✓</button>
+      <ul id="decisionList" class="decision-list"></ul>
+      <p id="decisionEmpty" class="empty">No decisions recorded yet. Try the lab above with a real, small decision first. 🌱</p>
+    </section>
+
+    <!-- HEART CHECK -->
+    <section class="card" aria-labelledby="heartHeading">
+      <h2 id="heartHeading">💚 Heart Check — name it to tame it</h2>
+      <p class="hint">Tap what fits today. Write the unspoken sentence safely (roles, not private details). Private on this device.</p>
+      <div id="feelingChips" class="chips" role="group" aria-label="Feelings today"></div>
+      <label for="unspokenInput">The unspoken thing on my heart</label>
+      <textarea id="unspokenInput" rows="3" maxlength="600" placeholder="e.g. I feel behind compared to others, and I’m tired of pretending I’m not…"></textarea>
+      <div class="form-grid">
+        <div>
+          <label for="needSelect">What I need most</label>
+          <select id="needSelect">
+            <option value="">— choose —</option><option>😴 Rest</option><option>💬 Talk to someone trusted</option>
+            <option>🤲 Prayer / quiet</option><option>🚶 Walk / movement</option><option>🆘 Practical help</option>
+            <option>💛 Forgiveness (give or receive)</option><option>🧭 A decision</option><option>🎶 Joy / music / rest</option>
+          </select>
+        </div>
+        <div>
+          <label for="careInput">One tiny care action (10 min)</label>
+          <input id="careInput" type="text" placeholder="e.g. Tea + sit outside, phone away" maxlength="120" />
+        </div>
+      </div>
+      <button id="saveHeartBtn" class="btn-primary wide" type="button">Save heart check ✓</button>
+      <p id="heartSaved" class="saved-msg" role="status"></p>
+      <p class="hint small">💬 Heavy feelings deserve human support too: a trusted person, faith leader, counsellor, or clinic. This app is a notebook, not a replacement.</p>
+    </section>
+
+    <!-- VISION ANCHOR -->
+    <section class="card gentle" aria-labelledby="visionHeading">
+      <h2 id="visionHeading">🌍 Vision Anchor — read when life gets loud</h2>
+      <label for="visionInput">My promises to myself (edit freely)</label>
+      <textarea id="visionInput" rows="4" maxlength="800"></textarea>
+      <button id="saveVisionBtn" class="btn-teal wide" type="button">Save my anchor ✓</button>
+      <p id="visionSaved" class="saved-msg" role="status"></p>
+      <hr class="danger-line" />
+      <h3 class="subhead">🗑️ Privacy control</h3>
+      <p class="hint">Everything in ClearMind (focus, brain dump, decisions, heart check, exports) lives only in this browser. On a shared computer, delete it when you’re done:</p>
+      <button id="wipeBtn" class="btn-danger wide" type="button">Delete ALL ClearMind data on this device</button>
+      <p id="wipeMsg" class="saved-msg" role="status"></p>
+    </section>
+
+    <p class="foot-note">🔒 Saved only on this device (local storage). Never type passwords, ID/bank/medical numbers, or other people’s private details here.</p>
+  </main>
+
+  <footer><p>Prepare myself first. Serve small. Build together. Lead with service. 🌱</p></footer>
+  <script src="app.js"></script>
+</body>
+</html>
